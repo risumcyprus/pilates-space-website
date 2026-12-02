@@ -39,12 +39,14 @@ export function LegalDocument({
   meta,
 }: {
   documents: Record<Locale, LegalDocumentData>;
-  meta: LegalMeta;
+  meta?: LegalMeta; // promotions have no version or date
 }) {
   const { locale, t } = useI18n();
   const doc = documents[locale];
-  const [year, month, day] = meta.published.split("-").map(Number);
-  const published = `${day} ${t.legalMeta.months[month - 1]} ${year}`;
+  const formatDate = (date: string) => {
+    const [year, month, day] = date.split("-").map(Number);
+    return `${day} ${t.legalMeta.months[month - 1]} ${year}`;
+  };
 
   return (
     <div className="bg-[#f7f4ef] text-zinc-900 min-h-screen">
@@ -54,9 +56,11 @@ export function LegalDocument({
         <h1 lang={locale} className="text-4xl sm:text-5xl tracking-tight">
           {doc.title}
         </h1>
-        <p lang={locale} className="mt-3 text-sm text-zinc-500">
-          {t.legalMeta.version} {meta.version} · {t.legalMeta.published} {published}
-        </p>
+        {meta && (
+          <p lang={locale} className="mt-3 text-sm text-zinc-500">
+            {t.legalMeta.version} {meta.version} · {t.legalMeta.published} {formatDate(meta.published)}
+          </p>
+        )}
 
         <article
           lang={locale}

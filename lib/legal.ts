@@ -13,7 +13,7 @@ import { translations, type Locale } from "@/lib/i18n";
  * rendered silently wrong.
  *
  * Mentions of the other legal documents become links (LINK_PHRASES below). Links
- * are only added around existing words: loadLegalDocument() serialises the result
+ * are only added around existing words: parseVerifiedDocument() serialises the result
  * back to Markdown and throws unless it is byte-identical to the source file.
  */
 
@@ -27,7 +27,7 @@ export type LegalBlock =
   | { type: "ul"; items: LegalInline[][] };
 export type LegalDocumentData = { title: string; blocks: LegalBlock[] };
 
-const LOCALES: Locale[] = ["ru", "en"];
+export const LOCALES: Locale[] = ["ru", "en"];
 
 function fail(file: string, lineNo: number, message: string): never {
   throw new Error(`[legal] ${file}:${lineNo}: ${message}`);
@@ -153,7 +153,7 @@ function linkMatcher(locale: Locale): RegExp {
   return new RegExp(`(?<![\\p{L}\\p{N}])(?:${alternatives.join("|")})(?![\\p{L}\\p{N}])`, "gu");
 }
 
-function addLinks(runs: LegalInline[], locale: Locale, slug: LegalSlug): LegalInline[] {
+function addLinks(runs: LegalInline[], locale: Locale, slug?: LegalSlug): LegalInline[] {
   const matcher = linkMatcher(locale);
   const hrefFor = new Map(LINK_PHRASES[locale].map(({ phrase, href }) => [phrase, href]));
 
@@ -162,7 +162,7 @@ function addLinks(runs: LegalInline[], locale: Locale, slug: LegalSlug): LegalIn
     let last = 0;
     for (const match of run.text.matchAll(matcher)) {
       const href = hrefFor.get(match[0]);
-      if (!href || href === `/${slug}`) continue;
+      if (!href || (slug && href === `/${slug}`)) continue;
       const start = match.index;
       if (start > last) out.push({ text: run.text.slice(last, start), bold: run.bold });
       out.push({ text: match[0], bold: run.bold, href });
@@ -173,7 +173,7 @@ function addLinks(runs: LegalInline[], locale: Locale, slug: LegalSlug): LegalIn
   });
 }
 
-function withLinks(doc: LegalDocumentData, locale: Locale, slug: LegalSlug): LegalDocumentData {
+function withLinks(doc: LegalDocumentData, locale: Locale, slug?: LegalSlug): LegalDocumentData {
   return {
     title: doc.title,
     blocks: doc.blocks.map((block): LegalBlock => {
@@ -206,6 +206,24 @@ export function serializeLegalMarkdown(doc: LegalDocumentData): string {
     else parts.push(block.items.map((item) => `- ${inline(item)}`).join("\n"));
   }
   return parts.join("\n\n");
+}
+
+/**
+ * Parses a text, adds links and checks that the result is exactly the source text.
+ * Also used by lib/promotions.ts. Pass the slug for a legal document, so that it
+ * never links to itself.
+ */
+export function parseVerifiedDocument(
+  source: string,
+  file: string,
+  locale: Locale,
+  slug?: LegalSlug,
+): LegalDocumentData {
+  const doc = withLinks(parseLegalMarkdown(source, file), locale, slug);
+  if (serializeLegalMarkdown(doc) !== source.replace(/\n$/, "")) {
+    throw new Error(`[legal] ${file}: rendered text differs from the source file`);
+  }
+  return doc;
 }
 
 /** Version and publication date, set by hand in each file's front matter. */
@@ -254,12 +272,8 @@ export function loadLegalDocument(slug: LegalSlug): { documents: Record<Locale, 
       file,
     );
     metas[locale] = meta;
-    const doc = withLinks(parseLegalMarkdown(source, file), locale, slug);
-
     // The published text must be exactly the source text (after the front matter).
-    if (serializeLegalMarkdown(doc) !== source.replace(/\n$/, "")) {
-      throw new Error(`[legal] ${file}: rendered text differs from the source file`);
-    }
+    const doc = parseVerifiedDocument(source, file, locale, slug);
 
     // Every document must be in the footer. Russian footer labels are the document
     // titles; English footer labels are separate short names.
