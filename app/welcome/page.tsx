@@ -5,7 +5,6 @@ import { headers } from "next/headers";
 import {
   Apple,
   CircleDollarSign,
-  Globe,
   Instagram,
   MapPinned,
   Play,
@@ -17,13 +16,12 @@ import { ScheduleModalContainer } from "@/components/ScheduleModalContainer";
 import {
   BOOKING_ANDROID_APP_URL,
   BOOKING_IOS_APP_URL,
-  BOOKING_WEB_URL,
 } from "@/lib/booking";
 import { resolveRequestLocale } from "@/lib/i18n-server";
 import { instagramHref, studioMapsHref } from "@/lib/home-page";
 
 type Platform = "ios" | "android" | "mobile" | "desktop";
-type AppId = "web" | "ios" | "android";
+type AppId = "ios" | "android";
 
 const PHONE = "+357 955 05 556";
 const PHONE_HREF = "tel:+35795505556";
@@ -121,7 +119,6 @@ export default async function WelcomePage() {
             desktop: "Desktop / Web",
           },
           appButtons: {
-            web: "Web",
             ios: "iOS",
             android: "Android",
           },
@@ -149,7 +146,6 @@ export default async function WelcomePage() {
             desktop: "Desktop / Web",
           },
           appButtons: {
-            web: "Web",
             ios: "iOS",
             android: "Android",
           },
@@ -157,7 +153,6 @@ export default async function WelcomePage() {
         };
 
   const appLinks = [
-    { id: "web" as const, label: copy.appButtons.web, href: BOOKING_WEB_URL },
     {
       id: "ios" as const,
       label: copy.appButtons.ios,
@@ -171,10 +166,10 @@ export default async function WelcomePage() {
   ];
 
   const preferredOrder: Record<Platform, AppId[]> = {
-    ios: ["ios", "web", "android"],
-    android: ["android", "web", "ios"],
-    mobile: ["web", "ios", "android"],
-    desktop: ["web", "ios", "android"],
+    ios: ["ios", "android"],
+    android: ["android", "ios"],
+    mobile: ["ios", "android"],
+    desktop: ["ios", "android"],
   };
 
   const preferredLink =
@@ -288,10 +283,8 @@ export default async function WelcomePage() {
                   const icon =
                     item.id === "ios" ? (
                       <Apple className="h-4 w-4" />
-                    ) : item.id === "android" ? (
-                      <Play className="h-4 w-4" />
                     ) : (
-                      <Globe className="h-4 w-4" />
+                      <Play className="h-4 w-4" />
                     );
 
                   if (!item.href) {
