@@ -8,3 +8,30 @@
 
 [build]
   command = "npm run build"
+
+# The old fitspace.cy domain (apex and www only) moves permanently to the main site, keeping the
+# path. force = true: the rule wins over existing files and pages (e.g. /terms, /fitspace.png).
+# Subdomains such as my.fitspace.cy are not matched.
+[[redirects]]
+  from = "https://fitspace.cy/*"
+  to = "https://www.pilatesspace.cy/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://fitspace.cy/*"
+  to = "https://www.pilatesspace.cy/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.fitspace.cy/*"
+  to = "https://www.pilatesspace.cy/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.fitspace.cy/*"
+  to = "https://www.pilatesspace.cy/:splat"
+  status = 301
+  force = true

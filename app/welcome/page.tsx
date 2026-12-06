@@ -31,9 +31,6 @@ const TELEGRAM_HREF =
 export const metadata: Metadata = {
   title: "Welcome | Pilates Space",
   description: "Quick links for Pilates Space booking and contact channels.",
-  alternates: {
-    canonical: "https://www.pilatesspace.cy/welcome",
-  },
   robots: {
     index: false,
     follow: false,
