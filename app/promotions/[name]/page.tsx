@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${documents.en.title} | Pilates Space`,
+    description: `Terms of the “${documents.en.title}” promotion at Pilates Space, the Reformer Pilates studio in Limassol.`,
     // Promotion pages must never be indexed, linked from the site or added to a sitemap.
     robots: { index: false },
   };

@@ -61,7 +61,7 @@ export function ContactsSection({ copy, openMapLabel }: ContactsSectionProps) {
                   rel="noreferrer"
                   className="inline-flex min-w-[9rem] items-center justify-center rounded-[12px] border border-zinc-200 bg-[#f7f4ef] px-6 py-3 text-xs uppercase tracking-[0.18em] text-zinc-500 shadow-[0_8px_24px_rgba(24,20,16,0.04)] transition hover:bg-white hover:text-zinc-900"
                 >
-                  Написать в WhatsApp
+                  {copy.whatsappButton}
                 </a>
               </div>
             </div>

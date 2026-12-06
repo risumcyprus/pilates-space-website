@@ -168,6 +168,11 @@ export const translations = {
       phone: "Телефон",
       address: "Адрес",
       email: "Email",
+      privateBadge: "Персональные занятия",
+      privateTitle: "Один контакт, одно персональное занятие, простая запись.",
+      privateMessage: "Для бронирования индивидуального занятия свяжитесь с нашим администратором.",
+      adminPhone: "Телефон администратора",
+      whatsappButton: "Написать в WhatsApp",
     },
   },
   en: {
@@ -333,6 +338,11 @@ export const translations = {
       phone: "Phone",
       address: "Address",
       email: "Email",
+      privateBadge: "Private lessons",
+      privateTitle: "One contact, one private session, simple booking.",
+      privateMessage: "To book a private session, please contact our administrator.",
+      adminPhone: "Administrator’s phone",
+      whatsappButton: "Message us on WhatsApp",
     },
   },
 } as const;

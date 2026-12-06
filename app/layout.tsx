@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Prata } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/site-metadata";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -16,8 +17,8 @@ const prata = Prata({
 });
 
 export const metadata: Metadata = {
-  title: "Pilates Space",
-  description: "Pilates Space Member Portal",
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   metadataBase: new URL("https://www.pilatesspace.cy"),
   formatDetection: {
     telephone: false,
