@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { BOOKING_PAGE_PATH } from "@/lib/booking";
 import {
-  formatLocalizedDay,
-  formatTime,
+  formatClockTime,
   getCardService,
   getRoomShortLabel,
   getScheduleHeading,
@@ -33,17 +32,18 @@ type ScheduleSectionProps = {
 };
 
 function ScheduleCard({ day, locale }: { day: ScheduleDay; locale: "ru" | "en" }) {
+  const scheduleCopy = translations[locale].schedule;
   return (
     <section className="flex min-w-[13.5rem] shrink-0 snap-center flex-col overflow-hidden rounded-[16px] border border-zinc-200 bg-white shadow-[0_10px_28px_rgba(24,20,16,0.05)] md:min-w-0 md:shadow-[0_10px_24px_rgba(24,20,16,0.05)]">
       <div className="border-b border-zinc-200 bg-[#fcfaf6] px-3.5 py-3.5 md:px-3 md:py-3">
         <p className="text-[1.05rem] leading-tight tracking-tight text-zinc-900 md:text-[0.96rem]">
-          {formatLocalizedDay(day.key, locale)}
+          {scheduleCopy.weekdays[day.weekday - 1]}
         </p>
       </div>
       <div className="space-y-2 bg-[#f7f4ef] p-2.5 md:p-2">
         {day.items.length === 0 ? (
           <p className="rounded-[14px] border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-400 md:rounded-[12px] md:px-3 md:py-4">
-            No classes
+            {scheduleCopy.noClasses}
           </p>
         ) : (
           day.items.map((item) => {
@@ -56,7 +56,7 @@ function ScheduleCard({ day, locale }: { day: ScheduleDay; locale: "ru" | "en" }
               >
                 <div className="flex items-center justify-between gap-3 md:gap-2">
                   <p className="inline-flex rounded-[8px] bg-[#f7f4ef] px-2 py-1 text-[0.72rem] font-medium uppercase tracking-[0.08em] text-zinc-700 md:text-[0.68rem]">
-                    {formatTime(item.datetime)}
+                    {formatClockTime(item.hour, item.minute)}
                   </p>
                   {getRoomShortLabel(item.trainer) ? (
                     <p className="shrink-0 text-[10px] uppercase tracking-[0.12em] text-zinc-400 md:text-[9px] md:tracking-[0.1em]">
@@ -160,14 +160,14 @@ export function ScheduleSection({
           <div className="md:hidden">
             <div className="flex gap-3 overflow-x-auto snap-x">
               {scheduleByDay.map((day) => (
-                <ScheduleCard key={day.key} day={day} locale={locale} />
+                <ScheduleCard key={day.weekday} day={day} locale={locale} />
               ))}
             </div>
           </div>
 
-          <div className="hidden grid-cols-5 gap-3 md:grid">
+          <div className="hidden gap-3 md:grid md:grid-cols-3 lg:grid-cols-6">
             {scheduleByDay.map((day) => (
-              <ScheduleCard key={day.key} day={day} locale={locale} />
+              <ScheduleCard key={day.weekday} day={day} locale={locale} />
             ))}
           </div>
         </>

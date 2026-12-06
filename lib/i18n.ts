@@ -104,6 +104,8 @@ export const translations = {
         className: "Занятие",
         trainer: "Тренер",
       },
+      weekdays: ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
+      noClasses: "Нет занятий",
     },
     footer: {
       company: "Risum Cyprus Limited",
@@ -149,7 +151,6 @@ export const translations = {
       join: "Присоединиться к тренировке",
       group: "Группа",
       private: "Персонально",
-      spotsLeft: "мест осталось",
       pricesTitle: "Наши цены",
       groupLessons: "Group lessons",
       privateLessons: "Private Lessons",
@@ -274,6 +275,8 @@ export const translations = {
         className: "Class",
         trainer: "Trainer",
       },
+      weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      noClasses: "No classes",
     },
     footer: {
       company: "Risum Cyprus Limited",
@@ -319,7 +322,6 @@ export const translations = {
       join: "Join the training",
       group: "Group",
       private: "Private",
-      spotsLeft: "spots left",
       pricesTitle: "Our Prices",
       groupLessons: "Group lessons",
       privateLessons: "Private Lessons",

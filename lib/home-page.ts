@@ -1,4 +1,4 @@
-import type { StaticScheduleItem } from "@/lib/static-schedule";
+import type { ScheduleItem } from "@/lib/static-schedule";
 
 export type Mode = "group" | "private";
 
@@ -44,8 +44,8 @@ export type TrainerCard = {
 };
 
 export type ScheduleDay = {
-  key: string;
-  items: StaticScheduleItem[];
+  weekday: number; // 1 = Monday … 6 = Saturday
+  items: ScheduleItem[];
 };
 
 export const trainers: TrainerCard[] = [
@@ -76,32 +76,13 @@ export const studioMapsHref =
 export const studioMapsEmbedSrc =
   "https://www.google.com/maps?q=Pilates%20Space%20Limassol&output=embed";
 
-export function formatTime(value: string) {
-  return new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(new Date(value));
-}
-
-export function formatLocalizedDay(value: string, locale: "ru" | "en") {
-  const dtLocale = locale === "ru" ? "ru-RU" : "en-US";
-  return new Intl.DateTimeFormat(dtLocale, {
-    weekday: "long",
-    month: "short",
-    day: "numeric",
-  }).format(new Date(value));
+/** "07:05": plain text, no Date or timezone, so the server and the browser print the same. */
+export function formatClockTime(hour: number, minute: number) {
+  return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
 }
 
 export function getScheduleHeading() {
   return "Reformer Pilates & Stretching";
-}
-
-export function getLocalDateKey(dateValue: string | number | Date) {
-  const d = new Date(dateValue);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
 }
 
 export function getTrainerName(value: string) {
