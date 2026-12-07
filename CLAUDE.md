@@ -19,6 +19,7 @@ nobody here will see.** Changes at these points are agreed with Maxim first.
 | `/booking` | Temporary redirect to `/welcome` (3 Dec 2026), kept so old links still work. Redoing this page is fine — agree first where the Book buttons go. |
 | `/terms`, `/privacy`, `/waiver`, `/informed-consent`, `/marketing-consent` | The app's legal documents, published here (decision 21 Nov 2026). The privacy address will go into the App Store and Google Play listings. |
 | Promotion terms pages (e.g. Bring a Friend) | The app links to them: the studio enters the page address in the CRM settings of the offer. Once an address is in use, it must not change while the promotion runs. |
+| `/delete-account` | The Google Play Data safety form (account deletion page, decision 7 Dec 2026). Not linked from the site on purpose; indexed and in the sitemap. Its text follows the app's deletion screen and Privacy Policy sections 9–10. |
 | `public/google*.html` | Google site-ownership verification files. Do not delete. |
 
 ## Content that is not decided here
