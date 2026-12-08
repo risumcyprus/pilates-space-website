@@ -27,6 +27,7 @@ export type HomeLiteCopy = {
   phone: string;
   address: string;
   email: string;
+  whatsappButton: string;
   priceCards: ReadonlyArray<{
     id: string;
     title: string;
@@ -65,7 +66,6 @@ export const heroHighlights = [
   "Small groups",
 ];
 
-export const privateBookingMessage = "Для бронирования индивидуального занятия свяжитесь с нашим администратором.";
 export const privateBookingPhone = "+357 95505556";
 export const contactPhoneHref = "tel:+35795505556";
 export const whatsappHref = "https://wa.me/35795505556";

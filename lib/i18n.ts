@@ -152,7 +152,7 @@ export const translations = {
       spotsLeft: "мест осталось",
       pricesTitle: "Наши цены",
       groupLessons: "Group lessons",
-      privateLessons: "Private Lessons",
+      privateLessons: "Private sessions",
       priceCards: [
         { id: "g1", title: "Разовое занятие", price: "€40", note: "Действует на 1 визит", mode: "group" },
         { id: "g5", title: "5 занятий", price: "€160", unitPrice: "€32 за занятие", note: "Действует 1 месяц", mode: "group" },
@@ -168,6 +168,11 @@ export const translations = {
       phone: "Телефон",
       address: "Адрес",
       email: "Email",
+      privateBadge: "Персональные занятия",
+      privateTitle: "Запишитесь на персональное занятие с одним из наших тренеров.",
+      privateMessage: "Для бронирования индивидуального занятия свяжитесь с нашим администратором.",
+      adminPhone: "Телефон администратора",
+      whatsappButton: "Написать в WhatsApp",
     },
   },
   en: {
@@ -317,7 +322,7 @@ export const translations = {
       spotsLeft: "spots left",
       pricesTitle: "Our Prices",
       groupLessons: "Group lessons",
-      privateLessons: "Private Lessons",
+      privateLessons: "Private sessions",
       priceCards: [
         { id: "g1", title: "Single class", price: "€40", note: "Valid 1 visit", mode: "group" },
         { id: "g5", title: "5 classes", price: "€160", unitPrice: "€32 each", note: "Valid 1 month", mode: "group" },
@@ -333,6 +338,11 @@ export const translations = {
       phone: "Phone",
       address: "Address",
       email: "Email",
+      privateBadge: "Private sessions",
+      privateTitle: "Book a private session with one of our instructors.",
+      privateMessage: "To book a private session, please contact our administrator.",
+      adminPhone: "Administrator’s phone",
+      whatsappButton: "Message us on WhatsApp",
     },
   },
 } as const;

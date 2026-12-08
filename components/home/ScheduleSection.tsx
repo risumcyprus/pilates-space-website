@@ -7,13 +7,13 @@ import {
   getRoomShortLabel,
   getScheduleHeading,
   getTrainerName,
-  privateBookingMessage,
   privateBookingPhone,
   whatsappHref,
   contactPhoneHref,
   type Mode,
   type ScheduleDay,
 } from "@/lib/home-page";
+import { translations } from "@/lib/i18n";
 
 export type ScheduleSectionCopy = {
   join: string;
@@ -89,6 +89,8 @@ export function ScheduleSection({
   className = "",
   compact = false,
 }: ScheduleSectionProps) {
+  const privateCopy = translations[locale].homeLite;
+
   return (
     <section
       id={id}
@@ -126,16 +128,16 @@ export function ScheduleSection({
         <div className="overflow-hidden rounded-[24px] border border-[#ddd2c2] bg-[linear-gradient(135deg,#fffdfa_0%,#f4ede2_100%)] shadow-[0_12px_34px_rgba(24,20,16,0.06)]">
           <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-500">Персональные занятия</p>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-500">{privateCopy.privateBadge}</p>
               <p className="font-display mt-3 text-3xl leading-tight tracking-tight text-zinc-900 sm:text-4xl">
-                Один контакт, одно персональное занятие, простая запись.
+                {privateCopy.privateTitle}
               </p>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-700 sm:text-lg">
-                {privateBookingMessage}
+                {privateCopy.privateMessage}
               </p>
             </div>
             <div className="rounded-[20px] border border-white/70 bg-white/85 p-5 shadow-[0_10px_24px_rgba(24,20,16,0.04)]">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Телефон администратора</p>
+              <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">{privateCopy.adminPhone}</p>
               <a
                 href={contactPhoneHref}
                 className="font-display mt-3 inline-flex text-4xl leading-none tracking-tight text-zinc-900 transition hover:text-zinc-700"
@@ -148,7 +150,7 @@ export function ScheduleSection({
                 rel="noreferrer"
                 className="mt-5 inline-flex w-full items-center justify-center rounded-[14px] border border-zinc-900 bg-zinc-900 px-6 py-3 text-xs uppercase tracking-[0.18em] text-white shadow-[0_8px_24px_rgba(24,20,16,0.06)] transition hover:-translate-y-0.5 hover:bg-zinc-800"
               >
-                Написать в WhatsApp
+                {privateCopy.whatsappButton}
               </a>
             </div>
           </div>

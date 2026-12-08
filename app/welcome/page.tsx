@@ -29,8 +29,9 @@ const WHATSAPP_HREF = "https://wa.me/35795505556";
 const TELEGRAM_HREF =
   process.env.NEXT_PUBLIC_TELEGRAM_URL?.trim() || "https://t.me/pilatescy";
 export const metadata: Metadata = {
-  title: "Welcome | Pilates Space",
-  description: "Quick links for Pilates Space booking and contact channels.",
+  title: "Book Reformer Pilates in Limassol | Pilates Space",
+  description:
+    "Book a Reformer Pilates class at Pilates Space in Limassol: call or message us, or download the app. Schedule, prices and directions in one place.",
   robots: {
     index: false,
     follow: false,
