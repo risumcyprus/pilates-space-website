@@ -9,6 +9,7 @@ import {
   MapPinned,
   Play,
 } from "lucide-react";
+import { BusinessContact } from "@/components/BusinessContact";
 import { OpenScheduleButton } from "@/components/OpenScheduleButton";
 import { OpenPricesButton } from "@/components/OpenPricesButton";
 import { PricesModalContainer } from "@/components/PricesModalContainer";
@@ -18,14 +19,16 @@ import {
   BOOKING_IOS_APP_URL,
 } from "@/lib/booking";
 import { resolveRequestLocale } from "@/lib/i18n-server";
-import { instagramHref, studioMapsHref } from "@/lib/home-page";
+import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from "@/lib/business-info";
+import { instagramHref } from "@/lib/home-page";
 
 type Platform = "ios" | "android" | "mobile" | "desktop";
 type AppId = "ios" | "android";
 
-const PHONE = "+357 955 05 556";
-const PHONE_HREF = "tel:+35795505556";
-const WHATSAPP_HREF = "https://wa.me/35795505556";
+// The "Google Maps" button keeps its old search link: Maxim said not to change /welcome's links.
+// Unchanged until he decides (the other pages use DIRECTIONS_HREF from lib/business-info.ts).
+const WELCOME_MAPS_SEARCH_HREF =
+  "https://www.google.com/maps/search/?api=1&query=Pilates+Space+Limassol";
 const TELEGRAM_HREF =
   process.env.NEXT_PUBLIC_TELEGRAM_URL?.trim() || "https://t.me/pilatescy";
 export const metadata: Metadata = {
@@ -214,7 +217,7 @@ export default async function WelcomePage() {
                 href={PHONE_HREF}
                 className="mt-2 inline-block text-4xl font-semibold tracking-tight text-zinc-900 sm:text-[2.75rem]"
               >
-                {PHONE}
+                {PHONE_DISPLAY}
               </a>
               <div className="mt-5 flex items-center justify-center gap-3">
                 <a
@@ -327,7 +330,7 @@ export default async function WelcomePage() {
               </p>
               <div className="space-y-3">
                 <a
-                  href={studioMapsHref}
+                  href={WELCOME_MAPS_SEARCH_HREF}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-[12px] border border-[#bbb4ae] bg-[#efedeb] px-4 py-3 text-center text-lg font-medium text-zinc-900 transition hover:bg-white sm:text-xl"
@@ -366,6 +369,9 @@ export default async function WelcomePage() {
         </section>
       </div>
       <footer className="border-t border-[#d9d4ce] bg-[#f4eee5]">
+        <div className="mx-auto w-full max-w-[560px] border-b border-[#d9d4ce] px-4 py-6">
+          <BusinessContact locale={locale} withActions={false} />
+        </div>
         <div className="mx-auto flex w-full max-w-[560px] flex-col gap-3 px-4 py-6 text-center text-xs uppercase tracking-[0.14em] text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:text-left">
           <span>Risum Cyprus Ltd</span>
           <span>©2026 Pilates Space</span>

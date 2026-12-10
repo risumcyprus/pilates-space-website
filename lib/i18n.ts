@@ -93,6 +93,7 @@ export const translations = {
       openMap: "Открыть карту",
       call: "Позвонить",
       whatsapp: "WhatsApp",
+      directions: "Маршрут",
       mapTitle: "Локация PilatesSpace",
     },
     schedule: {
@@ -263,6 +264,7 @@ export const translations = {
       openMap: "Open map",
       call: "Call",
       whatsapp: "WhatsApp",
+      directions: "Directions",
       mapTitle: "PilatesSpace location",
     },
     schedule: {

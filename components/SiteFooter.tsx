@@ -2,14 +2,19 @@
 
 import { Instagram } from "lucide-react";
 import Link from "next/link";
+import { BusinessContact } from "@/components/BusinessContact";
 import { useI18n } from "@/components/LanguageProvider";
 import { instagramHref } from "@/lib/home-page";
 
 export function SiteFooter() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
 
   return (
     <footer className="border-t border-[#e5dbcc] bg-[#f4eee5]">
+      {/* Outside the "capitalize" block below, so the address shows exactly as written. */}
+      <div className="mx-auto max-w-6xl border-b border-[#e5dbcc] px-4 py-8">
+        <BusinessContact locale={locale} />
+      </div>
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 text-xs capitalize tracking-[0.14em] text-zinc-500 md:flex-row md:items-start md:justify-between">
         <div className="flex flex-col gap-1">
           <span className="whitespace-nowrap">{t.footer.company}</span>
