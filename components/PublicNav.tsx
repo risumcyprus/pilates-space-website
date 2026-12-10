@@ -8,6 +8,7 @@ import { OpenPricesButton } from "@/components/OpenPricesButton";
 import { useI18n } from "@/components/LanguageProvider";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { BOOKING_PAGE_PATH } from "@/lib/booking";
+import { BUSINESS_ADDRESS, PHONE_DISPLAY, PHONE_HREF } from "@/lib/business-info";
 
 export function PublicNav() {
   const { t } = useI18n();
@@ -35,16 +36,16 @@ export function PublicNav() {
           <div className="hidden items-center gap-2 md:flex">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#e5dbcc] bg-white/72 px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-zinc-500 shadow-[0_6px_18px_rgba(24,20,16,0.03)]">
               <MapPin className="h-3.5 w-3.5 text-zinc-400" />
-              1st floor, 58 Kolonakiou Str, Limassol, 4103
+              {BUSINESS_ADDRESS}
             </span>
           </div>
           <div className="ml-auto flex items-center gap-2 self-end sm:self-auto">
             <a
-              href="tel:+35795505556"
+              href={PHONE_HREF}
               className="inline-flex items-center gap-1.5 rounded-full border border-[#e5dbcc] bg-white/72 px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] text-zinc-700 shadow-[0_6px_18px_rgba(24,20,16,0.03)] transition hover:border-zinc-900 hover:text-zinc-900 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[10px] sm:tracking-[0.18em]"
             >
               <Phone className="h-3 w-3 text-zinc-400 sm:h-3.5 sm:w-3.5" />
-              +357 95505556
+              {PHONE_DISPLAY}
             </a>
             <LanguageSwitcher />
           </div>

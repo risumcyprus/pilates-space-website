@@ -66,15 +66,14 @@ export const heroHighlights = [
   "Small groups",
 ];
 
-export const privateBookingPhone = "+357 95505556";
-export const contactPhoneHref = "tel:+35795505556";
-export const whatsappHref = "https://wa.me/35795505556";
+// Contact details come from lib/business-info.ts (the names are kept for existing imports).
+export {
+  PHONE_DISPLAY as privateBookingPhone,
+  PHONE_HREF as contactPhoneHref,
+  WHATSAPP_HREF as whatsappHref,
+} from "@/lib/business-info";
 export const instagramHref =
   process.env.NEXT_PUBLIC_INSTAGRAM_URL?.trim() || "https://www.instagram.com/pilatespace/";
-export const studioMapsHref =
-  "https://www.google.com/maps/search/?api=1&query=Pilates+Space+Limassol";
-export const studioMapsEmbedSrc =
-  "https://www.google.com/maps?q=Pilates%20Space%20Limassol&output=embed";
 
 export function formatTime(value: string) {
   return new Intl.DateTimeFormat("en-GB", {
