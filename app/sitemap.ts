@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/business-info";
 import { LEGAL_SLUGS } from "@/lib/legal";
 import { PAGE_NAMES } from "@/lib/pages";
-
-const SITE_URL = "https://www.pilatesspace.cy";
 
 // Only the indexable pages (home, legal documents, standalone pages). Not /welcome, /booking, /policies or promotions (noindex or redirects).
 // No lastModified: the build time is not when a page last changed.

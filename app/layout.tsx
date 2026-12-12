@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Prata } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { SITE_URL } from "@/lib/business-info";
 import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/site-metadata";
 import "./globals.css";
 
@@ -19,7 +20,10 @@ const prata = Prata({
 export const metadata: Metadata = {
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
-  metadataBase: new URL("https://www.pilatesspace.cy"),
+  metadataBase: new URL(SITE_URL),
+  // og:url = each page's own address ("./" is resolved against the page path). Kept here, not
+  // per page: a page-level openGraph replaces the inherited one and drops the share image.
+  openGraph: { url: "./" },
   formatDetection: {
     telephone: false,
   },
