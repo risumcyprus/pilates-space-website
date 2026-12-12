@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ContactsSection } from "@/components/home/ContactsSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { InstructorsSection } from "@/components/home/InstructorsSection";
 import { ScheduleModule } from "@/components/home/ScheduleModule";
-import { PricesModalContainer } from "@/components/PricesModalContainer";
 import { PublicNav } from "@/components/PublicNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useI18n } from "@/components/LanguageProvider";
@@ -16,6 +16,13 @@ export function HomePage() {
   const copy = t.homeLite;
   const [studioIndex, setStudioIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
+  const router = useRouter();
+
+  // Old links to the former prices section (/#prices, Feb 2026) lead to the prices page.
+  // The # part never reaches the server, so this cannot be a server redirect.
+  useEffect(() => {
+    if (window.location.hash === "#prices") router.replace("/prices");
+  }, [router]);
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
@@ -59,8 +66,6 @@ export function HomePage() {
       <ScheduleModule copy={copy} locale={locale} />
 
       <ContactsSection copy={copy} openMapLabel={t.contacts.openMap} />
-
-      <PricesModalContainer />
 
       <SiteFooter />
     </div>

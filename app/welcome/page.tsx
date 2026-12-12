@@ -10,8 +10,6 @@ import {
   Play,
 } from "lucide-react";
 import { OpenScheduleButton } from "@/components/OpenScheduleButton";
-import { OpenPricesButton } from "@/components/OpenPricesButton";
-import { PricesModalContainer } from "@/components/PricesModalContainer";
 import { ScheduleModalContainer } from "@/components/ScheduleModalContainer";
 import {
   BOOKING_ANDROID_APP_URL,
@@ -347,10 +345,13 @@ export default async function WelcomePage() {
                   <Instagram className="h-5 w-5" />
                   {copy.instagram}
                 </a>
-                <OpenPricesButton className="inline-flex w-full items-center justify-center gap-2 rounded-[12px] border border-[#bbb4ae] bg-[#efedeb] px-4 py-3 text-center text-lg font-medium text-zinc-900 transition hover:bg-white sm:text-xl">
+                <Link
+                  href="/prices"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-[12px] border border-[#bbb4ae] bg-[#efedeb] px-4 py-3 text-center text-lg font-medium text-zinc-900 transition hover:bg-white sm:text-xl"
+                >
                   <CircleDollarSign className="h-5 w-5" />
                   {copy.prices}
-                </OpenPricesButton>
+                </Link>
               </div>
             </div>
 
@@ -378,7 +379,6 @@ export default async function WelcomePage() {
         privateLabel={copy.private}
         closeLabel={copy.close}
       />
-      <PricesModalContainer />
     </main>
   );
 }
