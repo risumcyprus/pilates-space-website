@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone } from "lucide-react";
-import { OpenPricesButton } from "@/components/OpenPricesButton";
 import { useI18n } from "@/components/LanguageProvider";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { BOOKING_PAGE_PATH } from "@/lib/booking";
@@ -76,11 +75,12 @@ export function PublicNav() {
         </Link>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <OpenPricesButton
+          <Link
+            href="/prices"
             className="inline-flex min-w-[6.1rem] items-center justify-center rounded-full border border-[#e5dbcc] bg-white/88 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-600 shadow-[0_10px_24px_rgba(24,20,16,0.04)] transition hover:-translate-y-0.5 hover:bg-white hover:text-zinc-900 sm:min-w-[7.2rem] sm:px-5 sm:text-[11px]"
           >
             {t.nav.prices}
-          </OpenPricesButton>
+          </Link>
           <Link
             href={BOOKING_PAGE_PATH}
             className="inline-flex min-w-[6.1rem] items-center justify-center rounded-full border border-zinc-900 bg-zinc-900 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white shadow-[0_10px_24px_rgba(24,20,16,0.07)] transition hover:-translate-y-0.5 hover:bg-zinc-800 sm:min-w-[7.2rem] sm:px-5 sm:text-[11px]"
