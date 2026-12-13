@@ -53,7 +53,7 @@ export function ScheduleModal({
         role="dialog"
         aria-modal="true"
         aria-label={scheduleLabel}
-        className="relative h-[97dvh] w-full overflow-hidden rounded-[22px] border border-[#e5dbcc] bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.95)_0%,rgba(248,244,237,0.98)_55%,rgba(241,232,220,0.95)_100%)] shadow-[0_24px_80px_rgba(20,16,12,0.2)] sm:mx-auto sm:h-auto sm:max-h-[92vh] sm:max-w-5xl"
+        className="relative h-[97dvh] w-full overflow-hidden rounded-[22px] border border-[#e5dbcc] bg-[radial-gradient(circle_at_top_left,rgb(255,255,255)_0%,rgb(248,244,237)_55%,rgb(241,232,220)_100%)] shadow-[0_24px_80px_rgba(20,16,12,0.2)] sm:mx-auto sm:h-auto sm:max-h-[92vh] sm:max-w-5xl"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/60 to-transparent" />
