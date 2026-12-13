@@ -11,24 +11,23 @@ import {
 } from "lucide-react";
 import { BusinessContact } from "@/components/BusinessContact";
 import { OpenScheduleButton } from "@/components/OpenScheduleButton";
-import { OpenPricesButton } from "@/components/OpenPricesButton";
-import { PricesModalContainer } from "@/components/PricesModalContainer";
 import { ScheduleModalContainer } from "@/components/ScheduleModalContainer";
 import {
   BOOKING_ANDROID_APP_URL,
   BOOKING_IOS_APP_URL,
 } from "@/lib/booking";
 import { resolveRequestLocale } from "@/lib/i18n-server";
-import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from "@/lib/business-info";
+import {
+  DIRECTIONS_HREF,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  WHATSAPP_HREF,
+} from "@/lib/business-info";
 import { instagramHref } from "@/lib/home-page";
 
 type Platform = "ios" | "android" | "mobile" | "desktop";
 type AppId = "ios" | "android";
 
-// The "Google Maps" button keeps its old search link: Maxim said not to change /welcome's links.
-// Unchanged until he decides (the other pages use DIRECTIONS_HREF from lib/business-info.ts).
-const WELCOME_MAPS_SEARCH_HREF =
-  "https://www.google.com/maps/search/?api=1&query=Pilates+Space+Limassol";
 const TELEGRAM_HREF =
   process.env.NEXT_PUBLIC_TELEGRAM_URL?.trim() || "https://t.me/pilatescy";
 export const metadata: Metadata = {
@@ -330,7 +329,7 @@ export default async function WelcomePage() {
               </p>
               <div className="space-y-3">
                 <a
-                  href={WELCOME_MAPS_SEARCH_HREF}
+                  href={DIRECTIONS_HREF}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-[12px] border border-[#bbb4ae] bg-[#efedeb] px-4 py-3 text-center text-lg font-medium text-zinc-900 transition hover:bg-white sm:text-xl"
@@ -350,10 +349,13 @@ export default async function WelcomePage() {
                   <Instagram className="h-5 w-5" />
                   {copy.instagram}
                 </a>
-                <OpenPricesButton className="inline-flex w-full items-center justify-center gap-2 rounded-[12px] border border-[#bbb4ae] bg-[#efedeb] px-4 py-3 text-center text-lg font-medium text-zinc-900 transition hover:bg-white sm:text-xl">
+                <Link
+                  href="/prices"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-[12px] border border-[#bbb4ae] bg-[#efedeb] px-4 py-3 text-center text-lg font-medium text-zinc-900 transition hover:bg-white sm:text-xl"
+                >
                   <CircleDollarSign className="h-5 w-5" />
                   {copy.prices}
-                </OpenPricesButton>
+                </Link>
               </div>
             </div>
 
@@ -373,7 +375,7 @@ export default async function WelcomePage() {
           <BusinessContact locale={locale} withActions={false} />
         </div>
         <div className="mx-auto flex w-full max-w-[560px] flex-col gap-3 px-4 py-6 text-center text-xs uppercase tracking-[0.14em] text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:text-left">
-          <span>Risum Cyprus Ltd</span>
+          <span>Risum Cyprus Limited</span>
           <span>©2026 Pilates Space</span>
         </div>
       </footer>
@@ -384,7 +386,6 @@ export default async function WelcomePage() {
         privateLabel={copy.private}
         closeLabel={copy.close}
       />
-      <PricesModalContainer />
     </main>
   );
 }
