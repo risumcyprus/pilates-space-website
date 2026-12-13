@@ -9,7 +9,7 @@ Production-focused Next.js website for PilatesSpace with a custom marketing site
   - instructor cards from **vertical** photos,
   - separate studio slider from **horizontal** photos,
   - 6–7 day schedule grid with Group/Private switch,
-  - prices section with Group/Private switch.
+  - prices on their own page, `/prices`, with a Group/Private switch.
 - Booking is an external link.
 
 ## Run Locally
@@ -24,7 +24,8 @@ If occupied, Next.js auto-uses the next port (example: `3001`).
 
 ## Project Structure (key files)
 
-- `app/page.tsx` — main landing page (hero, instructor cards, studio slider, schedule, prices, contacts)
+- `app/page.tsx` — main landing page (hero, instructor cards, studio slider, schedule, contacts)
+- `app/prices/page.tsx` + `components/PricesPage.tsx` — the prices page (every Prices button links here)
 - `components/PublicNav.tsx` — top navigation + Book now/Prices buttons
 - `components/LanguageProvider.tsx` — client i18n state for RU/EN UI copy
 - `components/SiteFooter.tsx` — shared footer with legal links
@@ -33,7 +34,7 @@ If occupied, Next.js auto-uses the next port (example: `3001`).
 ## Current UX Rules (implemented)
 
 - Homepage schedule preserves the Group/Private switch.
-- Prices are shown in dedicated section and split by Group/Private.
+- Prices are shown on their own page (`/prices`) and split by Group/Private.
 
 ## Notes for Further Iterations
 
