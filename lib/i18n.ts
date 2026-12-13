@@ -151,8 +151,8 @@ export const translations = {
       private: "Персонально",
       spotsLeft: "мест осталось",
       pricesTitle: "Наши цены",
-      groupLessons: "Group lessons",
-      privateLessons: "Private sessions",
+      groupLessons: "Групповые занятия",
+      privateLessons: "Персональные занятия",
       priceCards: [
         { id: "g1", title: "Разовое занятие", price: "€40", note: "Действует на 1 визит", mode: "group" },
         { id: "g5", title: "5 занятий", price: "€160", unitPrice: "€32 за занятие", note: "Действует 1 месяц", mode: "group" },
