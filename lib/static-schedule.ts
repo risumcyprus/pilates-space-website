@@ -19,7 +19,7 @@ const scheduleTemplate: ScheduleItem[] = [
   { id: "r1-mon-0830", weekday: 1, hour: 8, minute: 30, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-mon-0930", weekday: 1, hour: 9, minute: 30, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-mon-1030", weekday: 1, hour: 10, minute: 30, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
-  { id: "r1-mon-1130", weekday: 1, hour: 11, minute: 30, trainer: "Konstantina · Room 1", service: "Reformer Pilates", mode: "group" },
+  { id: "r1-mon-1130", weekday: 1, hour: 11, minute: 30, trainer: "Kristina · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-mon-1230", weekday: 1, hour: 12, minute: 30, trainer: "Olga · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-mon-1330", weekday: 1, hour: 13, minute: 30, trainer: "Olga · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-mon-1730", weekday: 1, hour: 17, minute: 30, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
@@ -40,7 +40,7 @@ const scheduleTemplate: ScheduleItem[] = [
   { id: "r1-wed-0830", weekday: 3, hour: 8, minute: 30, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-wed-0930", weekday: 3, hour: 9, minute: 30, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-wed-1030", weekday: 3, hour: 10, minute: 30, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
-  { id: "r1-wed-1130", weekday: 3, hour: 11, minute: 30, trainer: "Konstantina · Room 1", service: "Reformer Pilates", mode: "group" },
+  { id: "r1-wed-1130", weekday: 3, hour: 11, minute: 30, trainer: "Kristina · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-wed-1230", weekday: 3, hour: 12, minute: 30, trainer: "Olga · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-wed-1330", weekday: 3, hour: 13, minute: 30, trainer: "Olga · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-wed-1730", weekday: 3, hour: 17, minute: 30, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
@@ -61,7 +61,7 @@ const scheduleTemplate: ScheduleItem[] = [
   { id: "r1-fri-0830", weekday: 5, hour: 8, minute: 30, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-fri-0930", weekday: 5, hour: 9, minute: 30, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-fri-1030", weekday: 5, hour: 10, minute: 30, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
-  { id: "r1-fri-1130", weekday: 5, hour: 11, minute: 30, trainer: "Konstantina · Room 1", service: "Reformer Pilates", mode: "group" },
+  { id: "r1-fri-1130", weekday: 5, hour: 11, minute: 30, trainer: "Kristina · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-fri-1230", weekday: 5, hour: 12, minute: 30, trainer: "Olga · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-fri-1330", weekday: 5, hour: 13, minute: 30, trainer: "Olga · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-fri-1730", weekday: 5, hour: 17, minute: 30, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
@@ -70,35 +70,51 @@ const scheduleTemplate: ScheduleItem[] = [
   { id: "r1-sat-0800", weekday: 6, hour: 8, minute: 0, trainer: "Kristina · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-sat-0900", weekday: 6, hour: 9, minute: 0, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
   { id: "r1-sat-1000", weekday: 6, hour: 10, minute: 0, trainer: "Svetlana · Room 1", service: "Reformer Pilates", mode: "group" },
-  { id: "r1-sat-1100", weekday: 6, hour: 11, minute: 0, trainer: "Room 1", service: "Stretching", mode: "group" },
+  { id: "r1-sat-1100", weekday: 6, hour: 11, minute: 0, trainer: "Svetlana · Room 1", service: "Stretching", mode: "group" },
+  { id: "r1-sat-1200", weekday: 6, hour: 12, minute: 0, trainer: "Svetlana · Room 1", service: "Stretching", mode: "group" },
   { id: "p-sat-1200", weekday: 6, hour: 12, minute: 0, trainer: "Svetlana · Private Studio", service: "Duet training", mode: "private" },
   { id: "r2-mon-0815", weekday: 1, hour: 8, minute: 15, trainer: "Konstantina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-mon-0915", weekday: 1, hour: 9, minute: 15, trainer: "Konstantina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-mon-1015", weekday: 1, hour: 10, minute: 15, trainer: "Kristina · Room 2", service: "Reformer Pilates", mode: "group" },
-  { id: "r2-mon-1115", weekday: 1, hour: 11, minute: 15, trainer: "Kristina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-tue-0815", weekday: 2, hour: 8, minute: 15, trainer: "Konstantina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-tue-0915", weekday: 2, hour: 9, minute: 15, trainer: "Konstantina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-wed-0815", weekday: 3, hour: 8, minute: 15, trainer: "Konstantina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-wed-0915", weekday: 3, hour: 9, minute: 15, trainer: "Konstantina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-wed-1015", weekday: 3, hour: 10, minute: 15, trainer: "Kristina · Room 2", service: "Reformer Pilates", mode: "group" },
-  { id: "r2-wed-1115", weekday: 3, hour: 11, minute: 15, trainer: "Kristina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-thu-0815", weekday: 4, hour: 8, minute: 15, trainer: "Konstantina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-thu-0915", weekday: 4, hour: 9, minute: 15, trainer: "Konstantina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-fri-0815", weekday: 5, hour: 8, minute: 15, trainer: "Konstantina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-fri-0915", weekday: 5, hour: 9, minute: 15, trainer: "Konstantina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-fri-1015", weekday: 5, hour: 10, minute: 15, trainer: "Kristina · Room 2", service: "Reformer Pilates", mode: "group" },
-  { id: "r2-fri-1115", weekday: 5, hour: 11, minute: 15, trainer: "Kristina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-sat-0900", weekday: 6, hour: 9, minute: 0, trainer: "Konstantina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-sat-1000", weekday: 6, hour: 10, minute: 0, trainer: "Kristina · Room 2", service: "Reformer Pilates", mode: "group" },
   { id: "r2-sat-1100", weekday: 6, hour: 11, minute: 0, trainer: "Kristina · Room 2", service: "Reformer Pilates", mode: "group" },
 ];
 
-/** Monday to Saturday, each with that day's classes of the given mode, in time order. */
+export function isStretching(item: ScheduleItem) {
+  return item.service === "Stretching";
+}
+
+export function minutesOf(item: Pick<ScheduleItem, "hour" | "minute">) {
+  return item.hour * 60 + item.minute;
+}
+
+/** Monday to Saturday, each with that day's classes of the given mode, in time order
+ *  (at the same time, Reformer before Stretching, as on the studio's timetable image). */
 export function getWeeklySchedule(mode: ScheduleMode): { weekday: number; items: ScheduleItem[] }[] {
   return SCHEDULE_WEEKDAYS.map((weekday) => ({
     weekday,
     items: scheduleTemplate
       .filter((item) => item.mode === mode && item.weekday === weekday)
-      .sort((a, b) => a.hour * 60 + a.minute - (b.hour * 60 + b.minute)),
+      .sort((a, b) => minutesOf(a) - minutesOf(b) || Number(isStretching(a)) - Number(isStretching(b))),
   }));
+}
+
+/** The distinct class times Monday to Friday, in order: one row each in the desktop grid,
+ *  so the same time sits on the same row on every weekday. */
+export function getWeekdayTimeRows(mode: ScheduleMode): number[] {
+  const times = scheduleTemplate
+    .filter((item) => item.mode === mode && item.weekday <= 5)
+    .map(minutesOf);
+  return Array.from(new Set(times)).sort((a, b) => a - b);
 }

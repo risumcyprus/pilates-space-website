@@ -106,6 +106,9 @@ export const translations = {
       },
       weekdays: ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
       noClasses: "Нет занятий",
+      eyebrow: "Расписание на неделю",
+      groupTitle: "Групповые занятия Reformer Pilates",
+      stretching: "Стретчинг",
     },
     footer: {
       company: "Risum Cyprus Limited",
@@ -277,6 +280,9 @@ export const translations = {
       },
       weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
       noClasses: "No classes",
+      eyebrow: "Weekly schedule",
+      groupTitle: "Reformer Pilates group sessions",
+      stretching: "Stretching",
     },
     footer: {
       company: "Risum Cyprus Limited",

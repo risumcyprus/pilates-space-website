@@ -2,9 +2,6 @@ import Link from "next/link";
 import { BOOKING_PAGE_PATH } from "@/lib/booking";
 import {
   formatClockTime,
-  getCardService,
-  getRoomShortLabel,
-  getScheduleHeading,
   getTrainerName,
   privateBookingPhone,
   whatsappHref,
@@ -13,6 +10,8 @@ import {
   type ScheduleDay,
 } from "@/lib/home-page";
 import { translations } from "@/lib/i18n";
+import { getTileColors } from "@/lib/schedule-colors";
+import { getWeekdayTimeRows, isStretching, minutesOf, type ScheduleItem } from "@/lib/static-schedule";
 
 export type ScheduleSectionCopy = {
   join: string;
@@ -31,51 +30,113 @@ type ScheduleSectionProps = {
   compact?: boolean;
 };
 
-function ScheduleCard({ day, locale }: { day: ScheduleDay; locale: "ru" | "en" }) {
-  const scheduleCopy = translations[locale].schedule;
+// One class: a coloured tile with the time large and the trainer's name under it.
+// Only Stretching names the class; everything else is Reformer Pilates.
+function ScheduleTile({ item, locale, compact }: { item: ScheduleItem; locale: "ru" | "en"; compact: boolean }) {
+  const colors = getTileColors(item);
   return (
-    <section className="flex min-w-[13.5rem] shrink-0 snap-center flex-col overflow-hidden rounded-[16px] border border-zinc-200 bg-white shadow-[0_10px_28px_rgba(24,20,16,0.05)] md:min-w-0 md:shadow-[0_10px_24px_rgba(24,20,16,0.05)]">
-      <div className="border-b border-zinc-200 bg-[#fcfaf6] px-3.5 py-3.5 md:px-3 md:py-3">
-        <p className="text-[1.05rem] leading-tight tracking-tight text-zinc-900 md:text-[0.96rem]">
-          {scheduleCopy.weekdays[day.weekday - 1]}
+    <Link
+      href={BOOKING_PAGE_PATH}
+      style={{ backgroundColor: colors.background, borderColor: colors.border }}
+      className="block rounded-[12px] border px-1 py-2 text-center transition hover:brightness-[0.97] hover:shadow-[0_6px_16px_rgba(24,20,16,0.08)] md:py-1.5 lg:py-2"
+    >
+      <p
+        className={`font-bold leading-none tracking-tight tabular-nums text-zinc-900 ${
+          compact ? "text-[1.3rem] md:text-[1.2rem] lg:text-[1.45rem]" : "text-[1.35rem] md:text-[1.3rem] lg:text-[1.7rem]"
+        }`}
+      >
+        {formatClockTime(item.hour, item.minute)}
+      </p>
+      {isStretching(item) ? (
+        <p className="mt-1 text-[0.78rem] font-semibold leading-tight text-zinc-700 lg:text-[0.85rem]">
+          {translations[locale].schedule.stretching}
         </p>
-      </div>
-      <div className="space-y-2 bg-[#f7f4ef] p-2.5 md:p-2">
-        {day.items.length === 0 ? (
-          <p className="rounded-[14px] border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-400 md:rounded-[12px] md:px-3 md:py-4">
-            {scheduleCopy.noClasses}
-          </p>
-        ) : (
-          day.items.map((item) => {
-            const cardService = getCardService(item.service) ?? item.service;
-            return (
-              <Link
-                key={item.id}
-                href={BOOKING_PAGE_PATH}
-                className="relative block rounded-[14px] border border-zinc-200 bg-white px-3 py-3 shadow-[0_6px_18px_rgba(24,20,16,0.04)] transition hover:border-zinc-900 hover:shadow-[0_10px_24px_rgba(24,20,16,0.06)] md:rounded-[12px] md:shadow-[0_4px_14px_rgba(24,20,16,0.04)] md:hover:shadow-[0_8px_20px_rgba(24,20,16,0.06)]"
-              >
-                <div className="flex items-center justify-between gap-3 md:gap-2">
-                  <p className="inline-flex rounded-[8px] bg-[#f7f4ef] px-2 py-1 text-[0.72rem] font-medium uppercase tracking-[0.08em] text-zinc-700 md:text-[0.68rem]">
-                    {formatClockTime(item.hour, item.minute)}
-                  </p>
-                  {getRoomShortLabel(item.trainer) ? (
-                    <p className="shrink-0 text-[10px] uppercase tracking-[0.12em] text-zinc-400 md:text-[9px] md:tracking-[0.1em]">
-                      {getRoomShortLabel(item.trainer)}
-                    </p>
-                  ) : null}
-                </div>
-                <p className="mt-1.5 text-[1rem] leading-tight tracking-tight text-zinc-900 md:text-[0.9rem]">
-                  {cardService}
-                </p>
-                <p className="mt-2 min-w-0 break-words text-[0.76rem] uppercase tracking-[0.05em] text-zinc-500 md:mt-1.5 md:text-[0.68rem] md:tracking-[0.04em]">
-                  {getTrainerName(item.trainer)}
-                </p>
-              </Link>
-            );
-          })
+      ) : null}
+      <p className="mt-1 truncate text-[0.8rem] leading-tight text-zinc-600 lg:text-[0.9rem]">
+        {getTrainerName(item.trainer)}
+      </p>
+    </Link>
+  );
+}
+
+function DayHeading({ weekday, locale, className = "" }: { weekday: number; locale: "ru" | "en"; className?: string }) {
+  return (
+    <h3
+      className={`text-center text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-800 lg:text-[13px] lg:tracking-[0.1em] ${className}`.trim()}
+    >
+      {translations[locale].schedule.weekdays[weekday - 1]}
+    </h3>
+  );
+}
+
+// Phone: the days one under another, each day's tiles three across.
+function PhoneSchedule({ days, locale, compact }: { days: ScheduleDay[]; locale: "ru" | "en"; compact: boolean }) {
+  return (
+    <div className="space-y-6 md:hidden">
+      {days.map((day) => (
+        <section key={day.weekday}>
+          <DayHeading weekday={day.weekday} locale={locale} className="mb-2.5 !text-left !text-[13px]" />
+          {day.items.length === 0 ? (
+            <p className="text-sm text-zinc-400">{translations[locale].schedule.noClasses}</p>
+          ) : (
+            <div className="grid grid-cols-3 gap-2">
+              {day.items.map((item) => (
+                <ScheduleTile key={item.id} item={item} locale={locale} compact={compact} />
+              ))}
+            </div>
+          )}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+// Tablet and desktop: six columns. Monday to Friday share one row per class time, so the same
+// time sits on the same row and a day without that class leaves a gap; Saturday is stacked from the top.
+function WeekGrid({
+  days,
+  locale,
+  compact,
+  scheduleMode,
+}: {
+  days: ScheduleDay[];
+  locale: "ru" | "en";
+  compact: boolean;
+  scheduleMode: Mode;
+}) {
+  const timeRows = getWeekdayTimeRows(scheduleMode);
+  const weekdays = days.filter((day) => day.weekday <= 5);
+  const saturday = days.find((day) => day.weekday === 6);
+  const gap = "gap-x-2 lg:gap-x-3";
+
+  return (
+    <div className={`hidden grid-cols-6 gap-y-3 md:grid ${gap}`}>
+      {days.map((day) => (
+        <DayHeading key={day.weekday} weekday={day.weekday} locale={locale} />
+      ))}
+
+      <div
+        className={`col-span-5 grid grid-cols-5 gap-y-2 lg:gap-y-2.5 ${gap}`}
+        style={{ gridTemplateRows: `repeat(${timeRows.length}, auto)` }}
+      >
+        {weekdays.flatMap((day) =>
+          day.items.map((item) => (
+            <div
+              key={item.id}
+              style={{ gridColumn: day.weekday, gridRow: timeRows.indexOf(minutesOf(item)) + 1 }}
+            >
+              <ScheduleTile item={item} locale={locale} compact={compact} />
+            </div>
+          )),
         )}
       </div>
-    </section>
+
+      <div className="flex flex-col gap-2 lg:gap-2.5">
+        {saturday?.items.map((item) => (
+          <ScheduleTile key={item.id} item={item} locale={locale} compact={compact} />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -90,6 +151,7 @@ export function ScheduleSection({
   compact = false,
 }: ScheduleSectionProps) {
   const privateCopy = translations[locale].homeLite;
+  const scheduleCopy = translations[locale].schedule;
 
   return (
     <section
@@ -98,11 +160,15 @@ export function ScheduleSection({
     >
       <div className={`flex flex-col md:flex-row md:items-end md:justify-between ${compact ? "mb-5 gap-4" : "mb-8 gap-5"}`}>
         <div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-zinc-500">Weekly schedule</p>
-          <h2 className={`font-display mt-2 tracking-tight ${compact ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"}`}>{copy.join}</h2>
-          <p className={`max-w-2xl leading-relaxed text-zinc-600 ${compact ? "mt-2 text-sm" : "mt-3 text-sm sm:text-base"}`}>
-            {getScheduleHeading()}
-          </p>
+          <p className="text-[11px] uppercase tracking-[0.18em] text-zinc-500">{scheduleCopy.eyebrow}</p>
+          <h2 className={`font-display mt-2 tracking-tight ${compact ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"}`}>
+            {scheduleMode === "group" ? scheduleCopy.groupTitle : copy.join}
+          </h2>
+          {scheduleMode === "group" ? (
+            <p className={`max-w-2xl leading-relaxed text-zinc-600 ${compact ? "mt-2 text-sm" : "mt-3 text-sm sm:text-base"}`}>
+              {privateCopy.join}
+            </p>
+          ) : null}
         </div>
 
         <div className={`inline-flex w-full rounded-[14px] border border-zinc-200 bg-white p-1 shadow-[0_8px_24px_rgba(24,20,16,0.04)] md:w-auto ${compact ? "md:self-start" : ""}`}>
@@ -157,19 +223,8 @@ export function ScheduleSection({
         </div>
       ) : (
         <>
-          <div className="md:hidden">
-            <div className="flex gap-3 overflow-x-auto snap-x">
-              {scheduleByDay.map((day) => (
-                <ScheduleCard key={day.weekday} day={day} locale={locale} />
-              ))}
-            </div>
-          </div>
-
-          <div className="hidden gap-3 md:grid md:grid-cols-3 lg:grid-cols-6">
-            {scheduleByDay.map((day) => (
-              <ScheduleCard key={day.weekday} day={day} locale={locale} />
-            ))}
-          </div>
+          <PhoneSchedule days={scheduleByDay} locale={locale} compact={compact} />
+          <WeekGrid days={scheduleByDay} locale={locale} compact={compact} scheduleMode={scheduleMode} />
         </>
       )}
     </section>

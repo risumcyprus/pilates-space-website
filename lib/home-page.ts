@@ -76,31 +76,13 @@ export const studioMapsHref =
 export const studioMapsEmbedSrc =
   "https://www.google.com/maps?q=Pilates%20Space%20Limassol&output=embed";
 
-/** "07:05": plain text, no Date or timezone, so the server and the browser print the same. */
+/** "7:05": plain text, no Date or timezone, so the server and the browser print the same. */
 export function formatClockTime(hour: number, minute: number) {
-  return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
-}
-
-export function getScheduleHeading() {
-  return "Reformer Pilates & Stretching";
+  return `${hour}:${String(minute).padStart(2, "0")}`;
 }
 
 export function getTrainerName(value: string) {
   return value.split("·")[0]?.trim() || value;
-}
-
-export function getRoomName(value: string) {
-  return value.split("·")[1]?.trim() || "Studio";
-}
-
-export function getRoomShortLabel(value: string) {
-  const room = getRoomName(value).toLowerCase();
-  const match = room.match(/room\s+([12])/);
-  return match ? `Room ${match[1]}` : null;
-}
-
-export function getCardService(service: string) {
-  return service === "Reformer Pilates" ? null : service;
 }
 
 export function buildPriceCards(copy: Pick<HomeLiteCopy, "priceCards" | "groupLessons" | "privateLessons">): PriceCard[] {
