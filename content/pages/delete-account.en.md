@@ -1,6 +1,6 @@
 # Delete your Pilates Space account
 
-Pilates Space app · Risum Cyprus Limited
+Pilates Space Cyprus app · Risum Cyprus Limited
 
 You can ask us to delete your Pilates Space account and the personal data linked to it at any time.
 
