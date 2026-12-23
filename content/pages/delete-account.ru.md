@@ -1,6 +1,6 @@
 # Удаление аккаунта Pilates Space
 
-Приложение Pilates Space · Risum Cyprus Limited
+Приложение Pilates Space Cyprus · Risum Cyprus Limited
 
 Вы можете в любой момент попросить нас удалить ваш аккаунт Pilates Space и связанные с ним персональные данные.
 
