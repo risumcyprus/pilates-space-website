@@ -98,7 +98,7 @@ export function PricesPage() {
               <p className="text-[11px] uppercase tracking-[0.18em] text-zinc-500">PilatesSpace Limassol</p>
               <h1 className="font-display text-3xl tracking-tight sm:text-5xl">{copy.pricesTitle}</h1>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base">
-                Choose a format that fits your pace and book your next session.
+                {copy.pricesLead}
               </p>
             </div>
 

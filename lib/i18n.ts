@@ -156,6 +156,7 @@ export const translations = {
       group: "Группа",
       private: "Персонально",
       pricesTitle: "Наши цены",
+      pricesLead: "Выберите подходящий пакет занятий:",
       groupLessons: "Групповые занятия",
       privateLessons: "Персональные занятия",
       priceCards: [
@@ -332,6 +333,7 @@ export const translations = {
       group: "Group",
       private: "Private",
       pricesTitle: "Our Prices",
+      pricesLead: "Choose a format that fits your pace and book your next session.",
       groupLessons: "Group lessons",
       privateLessons: "Private sessions",
       priceCards: [
