@@ -5,6 +5,8 @@ export type Mode = "group" | "private";
 export type PriceCard = {
   id: string;
   label?: string;
+  /** The welcome offer: pale pink card, red label set above the title and price. */
+  highlight?: boolean;
   title: string;
   price: string;
   unitPrice?: string;
@@ -15,6 +17,10 @@ export type PriceCard = {
 export type HomeLiteCopy = {
   title: string;
   lead: string;
+  heroBadge: string;
+  heroCaption: string;
+  heroHighlights: readonly string[];
+  instructorsEyebrow: string;
   instructors: string;
   join: string;
   group: string;
@@ -23,13 +29,18 @@ export type HomeLiteCopy = {
   groupLessons: string;
   privateLessons: string;
   close: string;
+  contactsEyebrow: string;
   easy: string;
+  quickActions: string;
   phone: string;
   address: string;
   email: string;
   whatsappButton: string;
   priceCards: ReadonlyArray<{
     id: string;
+    /** Overrides the group heading shown above the title (e.g. the welcome offer). */
+    label?: string;
+    highlight?: boolean;
     title: string;
     price: string;
     unitPrice?: string;
@@ -52,18 +63,12 @@ export const trainers: TrainerCard[] = [
   { name: "Olga", image: "/wfolio/olga.jpg" },
   { name: "Svetlana", image: "/wfolio/svetlana.jpg" },
   { name: "Konstantina", image: "/wfolio/konstantina.jpg" },
-  { name: "Christina", image: "/wfolio/christina.jpg" },
+  { name: "Kristina", image: "/wfolio/christina.jpg" },
 ];
 
 export const studioSlides = [
   "/instagram/fit-1.jpg",
   "/instagram/fit-2.jpg",
-];
-
-export const heroHighlights = [
-  "Boutique studio",
-  "Private coaching",
-  "Small groups",
 ];
 
 // Contact details come from lib/business-info.ts (the names are kept for existing imports).
@@ -87,6 +92,6 @@ export function getTrainerName(value: string) {
 export function buildPriceCards(copy: Pick<HomeLiteCopy, "priceCards" | "groupLessons" | "privateLessons">): PriceCard[] {
   return copy.priceCards.map((item) => ({
     ...item,
-    label: item.mode === "group" ? copy.groupLessons : copy.privateLessons,
+    label: item.label ?? (item.mode === "group" ? copy.groupLessons : copy.privateLessons),
   }));
 }

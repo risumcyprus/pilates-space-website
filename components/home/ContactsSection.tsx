@@ -17,7 +17,7 @@ export function ContactsSection({ copy, openMapLabel }: ContactsSectionProps) {
   return (
     <section id="contacts" className="mx-auto max-w-6xl px-4 pb-16">
       <div className="mb-5">
-        <p className="text-[11px] uppercase tracking-[0.18em] text-zinc-500">Visit us</p>
+        <p className="text-[11px] uppercase tracking-[0.18em] text-zinc-500">{copy.contactsEyebrow}</p>
         <h2 className="font-display mt-2 text-4xl tracking-tight sm:text-5xl">{copy.easy}</h2>
       </div>
       <div className="grid gap-4 md:grid-cols-[0.95fr_1.05fr]">
@@ -47,7 +47,7 @@ export function ContactsSection({ copy, openMapLabel }: ContactsSectionProps) {
             </div>
 
             <div className="space-y-3">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Quick actions</p>
+              <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">{copy.quickActions}</p>
               <div className="flex flex-col gap-3 pt-1 sm:flex-row">
                 <a
                   href={DIRECTIONS_HREF}
