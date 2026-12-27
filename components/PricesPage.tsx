@@ -28,6 +28,15 @@ const gridClass: Record<Mode, string> = {
   private: "lg:grid-cols-2",
 };
 
+// Card titles. Group packs are smaller where their cards are narrow (two columns up to 879px,
+// three columns), so "10 занятий" / "20 classes" stay on one line. On phones the RU private title
+// shrinks with the screen, so "Индивидуальная" never runs under the price (Maxim, 27 Dec 2026).
+const titleClass: Record<Mode, string> = {
+  group: "text-[1.55rem] sm:text-[2rem] md:max-[879px]:text-[1.5rem] 2xl:text-[1.6rem]",
+  private:
+    "text-[1.55rem] max-sm:[&:lang(ru)]:text-[clamp(0.95rem,calc(12.3vw-1.58rem),1.55rem)] sm:text-[2rem]",
+};
+
 function PriceCards({ items, mode }: { items: PriceCard[]; mode: Mode }) {
   return (
     <div className={`grid gap-4 ${gridClass[mode]}`}>
@@ -48,7 +57,7 @@ function PriceCards({ items, mode }: { items: PriceCard[]; mode: Mode }) {
                   {item.label}
                 </p>
               ) : null}
-              <p className="font-display text-[1.55rem] font-normal leading-[0.98] tracking-tight text-zinc-900 sm:text-[2rem]">
+              <p className={`font-display ${titleClass[mode]} font-normal leading-[0.98] tracking-tight text-zinc-900`}>
                 {item.title}
               </p>
               {item.unitPrice ? (

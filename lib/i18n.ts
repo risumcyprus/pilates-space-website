@@ -166,7 +166,7 @@ export const translations = {
         { id: "g10", title: "10 занятий", price: "€280", unitPrice: "€28 за занятие", note: "Действует 2 месяца", mode: "group" },
         { id: "g20", title: "20 занятий", price: "€520", unitPrice: "€26 за занятие", note: "Действует 3 месяца", mode: "group" },
         { id: "g30", title: "30 занятий", price: "€720", unitPrice: "€24 за занятие", note: "Действует 3 месяца", mode: "group" },
-        { id: "g-stretch", title: "Stretching", price: "€25", note: "Действует на 1 занятие", mode: "group" },
+        { id: "g-stretch", title: "Растяжка", price: "€25", note: "Действует на 1 занятие", mode: "group" },
         { id: "p1", title: "Индивидуальная тренировка", price: "€100", note: "Действует на 1 сессию", mode: "private" },
         { id: "p2", title: "Тренировка в дуэте", price: "€120", note: "Действует на 1 сессию", mode: "private" },
       ],
