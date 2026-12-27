@@ -21,17 +21,29 @@ function lastRowClass(count: number, index: number) {
 // The /prices page: the former prices pop-up as a page. On a phone the two groups are tabs;
 // from the sm breakpoint up both are shown, each under its heading. Every card is rendered
 // once, so all prices are in the server HTML.
-function PriceCards({ items }: { items: PriceCard[] }) {
+// Private sessions have two cards with long titles (RU "Индивидуальная тренировка"), so they get
+// wide cards: one per row up to lg, then two per row, never three (Maxim, 27 Dec 2026).
+const gridClass: Record<Mode, string> = {
+  group: "md:grid-cols-2 2xl:grid-cols-3",
+  private: "lg:grid-cols-2",
+};
+
+function PriceCards({ items, mode }: { items: PriceCard[]; mode: Mode }) {
   return (
-    <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+    <div className={`grid gap-4 ${gridClass[mode]}`}>
       {items.map((item, index) => (
         <article
           key={item.id}
-          className={`${lastRowClass(items.length, index)} flex h-full flex-col overflow-hidden rounded-[20px] border border-[#e5dbcc] bg-white/92 px-4 py-4 shadow-[0_10px_24px_rgba(24,20,16,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_34px_rgba(24,20,16,0.08)] sm:px-5 sm:py-5`}
+          className={`${mode === "group" ? lastRowClass(items.length, index) : ""} ${item.highlight ? "border-[#efc6cf] bg-[#fdf1f3]" : "border-[#e5dbcc] bg-white/92"} flex h-full flex-col overflow-hidden rounded-[20px] border px-4 py-4 shadow-[0_10px_24px_rgba(24,20,16,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_34px_rgba(24,20,16,0.08)] sm:px-5 sm:py-5`}
         >
+          {item.highlight && item.label ? (
+            <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#d12a43] sm:text-[13px]">
+              {item.label}
+            </p>
+          ) : null}
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-3 sm:gap-x-6 sm:gap-y-3">
             <div className="min-w-0">
-              {item.label ? (
+              {item.label && !item.highlight ? (
                 <p className="mb-3 text-[10px] uppercase tracking-[0.16em] text-zinc-500">
                   {item.label}
                 </p>
@@ -46,7 +58,7 @@ function PriceCards({ items }: { items: PriceCard[] }) {
               ) : null}
             </div>
 
-            <p className="font-display rounded-[14px] border border-[#ece2d5] bg-[#fcfaf6] px-3 py-2 text-right text-[2rem] font-normal leading-none tracking-tight text-zinc-900 sm:text-[2.5rem]">
+            <p className={`font-display rounded-[14px] border ${item.highlight ? "border-[#efc6cf] bg-white" : "border-[#ece2d5] bg-[#fcfaf6]"} px-3 py-2 text-right text-[2rem] font-normal leading-none tracking-tight text-zinc-900 sm:text-[2.5rem]`}>
               {item.price}
             </p>
           </div>
@@ -117,7 +129,7 @@ export function PricesPage() {
                   <h2 className="text-base uppercase tracking-[0.16em] text-zinc-500">{group.heading}</h2>
                   <div className="h-px flex-1 bg-zinc-300" />
                 </div>
-                <PriceCards items={allPrices.filter((item) => item.mode === group.mode)} />
+                <PriceCards mode={group.mode} items={allPrices.filter((item) => item.mode === group.mode)} />
               </section>
             ))}
           </div>

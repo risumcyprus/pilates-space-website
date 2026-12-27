@@ -5,6 +5,8 @@ export type Mode = "group" | "private";
 export type PriceCard = {
   id: string;
   label?: string;
+  /** The welcome offer: pale pink card, red label set above the title and price. */
+  highlight?: boolean;
   title: string;
   price: string;
   unitPrice?: string;
@@ -32,6 +34,7 @@ export type HomeLiteCopy = {
     id: string;
     /** Overrides the group heading shown above the title (e.g. the welcome offer). */
     label?: string;
+    highlight?: boolean;
     title: string;
     price: string;
     unitPrice?: string;

@@ -159,7 +159,7 @@ export const translations = {
       groupLessons: "Групповые занятия",
       privateLessons: "Персональные занятия",
       priceCards: [
-        { id: "g-welcome", label: "Welcome · для новых клиентов", title: "3 занятия", price: "€75", unitPrice: "€25 за занятие", note: "Действует 1 месяц", mode: "group" },
+        { id: "g-welcome", highlight: true, label: "Welcome · для новых клиентов", title: "3 занятия", price: "€75", unitPrice: "€25 за занятие", note: "Действует 1 месяц", mode: "group" },
         { id: "g1", title: "Разовое занятие", price: "€40", note: "Действует на 1 визит", mode: "group" },
         { id: "g5", title: "5 занятий", price: "€160", unitPrice: "€32 за занятие", note: "Действует 1 месяц", mode: "group" },
         { id: "g10", title: "10 занятий", price: "€280", unitPrice: "€28 за занятие", note: "Действует 2 месяца", mode: "group" },
@@ -335,7 +335,7 @@ export const translations = {
       groupLessons: "Group lessons",
       privateLessons: "Private sessions",
       priceCards: [
-        { id: "g-welcome", label: "Welcome offer · new clients", title: "3 classes", price: "€75", unitPrice: "€25 each", note: "Valid 1 month", mode: "group" },
+        { id: "g-welcome", highlight: true, label: "Welcome offer · new clients", title: "3 classes", price: "€75", unitPrice: "€25 each", note: "Valid 1 month", mode: "group" },
         { id: "g1", title: "Single class", price: "€40", note: "Valid 1 visit", mode: "group" },
         { id: "g5", title: "5 classes", price: "€160", unitPrice: "€32 each", note: "Valid 1 month", mode: "group" },
         { id: "g10", title: "10 classes", price: "€280", unitPrice: "€28 each", note: "Valid 2 months", mode: "group" },
