@@ -17,6 +17,9 @@ export type PriceCard = {
 export type HomeLiteCopy = {
   title: string;
   lead: string;
+  heroBadge: string;
+  heroCaption: string;
+  heroHighlights: readonly string[];
   instructorsEyebrow: string;
   instructors: string;
   join: string;
@@ -66,12 +69,6 @@ export const trainers: TrainerCard[] = [
 export const studioSlides = [
   "/instagram/fit-1.jpg",
   "/instagram/fit-2.jpg",
-];
-
-export const heroHighlights = [
-  "Boutique studio",
-  "Private coaching",
-  "Small groups",
 ];
 
 // Contact details come from lib/business-info.ts (the names are kept for existing imports).

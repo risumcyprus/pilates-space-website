@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BOOKING_PAGE_PATH } from "@/lib/booking";
-import { heroHighlights, studioSlides, type HomeLiteCopy } from "@/lib/home-page";
+import { studioSlides, type HomeLiteCopy } from "@/lib/home-page";
 
 type HeroSectionProps = {
   copy: HomeLiteCopy;
@@ -43,14 +43,14 @@ export function HeroSection({
             />
           </div>
           <div className="absolute left-6 top-6 z-20 rounded-full border border-white/45 bg-white/14 px-4 py-2 text-[10px] uppercase tracking-[0.24em] text-white backdrop-blur sm:left-10 sm:top-10">
-            Limassol reformer studio
+            {copy.heroBadge}
           </div>
           <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,rgba(24,20,16,0)_0%,rgba(24,20,16,0.76)_100%)] px-6 pb-6 pt-16 sm:px-10 sm:pb-8">
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.18em] text-white/70">PilatesSpace Limassol</p>
                 <p className="font-display mt-2 max-w-[26rem] text-3xl leading-[0.95] tracking-tight text-white sm:text-4xl">
-                  Reformer Pilates and stretching in Limassol
+                  {copy.heroCaption}
                 </p>
               </div>
               <div className="hidden items-center gap-2 sm:flex">
@@ -78,7 +78,7 @@ export function HeroSection({
                 {copy.lead}
               </p>
               <div className="mt-6 flex flex-wrap gap-2.5">
-                {heroHighlights.map((item) => (
+                {copy.heroHighlights.map((item) => (
                   <span
                     key={item}
                     className="rounded-full border border-[#ddd2c2] bg-white/80 px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] text-zinc-600"
