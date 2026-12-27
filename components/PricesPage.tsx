@@ -6,16 +6,28 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { useI18n } from "@/components/LanguageProvider";
 import { buildPriceCards, type Mode, type PriceCard } from "@/lib/home-page";
 
+// A card left alone in the last row is centred: in two columns it takes half the width in the
+// middle, in three columns it sits in the middle column (Maxim, 27 Dec 2026: Stretching under
+// the welcome offer and the packs, bottom row, centre).
+function lastRowClass(count: number, index: number) {
+  if (index !== count - 1) return "";
+  const classes: string[] = [];
+  if (count % 2 === 1) classes.push("md:col-span-2 md:mx-auto md:w-[calc(50%-0.5rem)]");
+  if (count % 3 === 1) classes.push("2xl:col-span-1 2xl:col-start-2 2xl:mx-0 2xl:w-full");
+  else if (count % 2 === 1) classes.push("2xl:col-span-1 2xl:mx-0 2xl:w-full");
+  return classes.join(" ");
+}
+
 // The /prices page: the former prices pop-up as a page. On a phone the two groups are tabs;
 // from the sm breakpoint up both are shown, each under its heading. Every card is rendered
 // once, so all prices are in the server HTML.
 function PriceCards({ items }: { items: PriceCard[] }) {
   return (
     <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
-      {items.map((item) => (
+      {items.map((item, index) => (
         <article
           key={item.id}
-          className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[#e5dbcc] bg-white/92 px-4 py-4 shadow-[0_10px_24px_rgba(24,20,16,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_34px_rgba(24,20,16,0.08)] sm:px-5 sm:py-5"
+          className={`${lastRowClass(items.length, index)} flex h-full flex-col overflow-hidden rounded-[20px] border border-[#e5dbcc] bg-white/92 px-4 py-4 shadow-[0_10px_24px_rgba(24,20,16,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_34px_rgba(24,20,16,0.08)] sm:px-5 sm:py-5`}
         >
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-3 sm:gap-x-6 sm:gap-y-3">
             <div className="min-w-0">

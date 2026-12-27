@@ -30,6 +30,8 @@ export type HomeLiteCopy = {
   whatsappButton: string;
   priceCards: ReadonlyArray<{
     id: string;
+    /** Overrides the group heading shown above the title (e.g. the welcome offer). */
+    label?: string;
     title: string;
     price: string;
     unitPrice?: string;
@@ -87,6 +89,6 @@ export function getTrainerName(value: string) {
 export function buildPriceCards(copy: Pick<HomeLiteCopy, "priceCards" | "groupLessons" | "privateLessons">): PriceCard[] {
   return copy.priceCards.map((item) => ({
     ...item,
-    label: item.mode === "group" ? copy.groupLessons : copy.privateLessons,
+    label: item.label ?? (item.mode === "group" ? copy.groupLessons : copy.privateLessons),
   }));
 }
