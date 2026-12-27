@@ -57,7 +57,7 @@ export const trainers: TrainerCard[] = [
   { name: "Olga", image: "/wfolio/olga.jpg" },
   { name: "Svetlana", image: "/wfolio/svetlana.jpg" },
   { name: "Konstantina", image: "/wfolio/konstantina.jpg" },
-  { name: "Christina", image: "/wfolio/christina.jpg" },
+  { name: "Kristina", image: "/wfolio/christina.jpg" },
 ];
 
 export const studioSlides = [
