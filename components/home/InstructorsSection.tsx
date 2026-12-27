@@ -10,7 +10,7 @@ export function InstructorsSection({ copy }: InstructorsSectionProps) {
     <section id="instructors" className="mx-auto max-w-6xl px-4 pb-12">
       <div className="mb-4 flex items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-zinc-500">Studio team</p>
+          <p className="text-[11px] uppercase tracking-[0.18em] text-zinc-500">{copy.instructorsEyebrow}</p>
           <h2 className="font-display mt-2 text-4xl tracking-tight">{copy.instructors}</h2>
         </div>
       </div>

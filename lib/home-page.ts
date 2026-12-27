@@ -17,6 +17,7 @@ export type PriceCard = {
 export type HomeLiteCopy = {
   title: string;
   lead: string;
+  instructorsEyebrow: string;
   instructors: string;
   join: string;
   group: string;
@@ -25,7 +26,9 @@ export type HomeLiteCopy = {
   groupLessons: string;
   privateLessons: string;
   close: string;
+  contactsEyebrow: string;
   easy: string;
+  quickActions: string;
   phone: string;
   address: string;
   email: string;
