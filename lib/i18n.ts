@@ -109,7 +109,7 @@ export const translations = {
       noClasses: "Нет занятий",
       eyebrow: "Расписание на неделю",
       groupTitle: "Групповые занятия Reformer Pilates",
-      stretching: "Стретчинг",
+      stretching: "Растяжка",
     },
     footer: {
       company: "Risum Cyprus Limited",
